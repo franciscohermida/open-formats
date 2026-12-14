@@ -1,0 +1,26 @@
+{
+  "name": "@open-formats/three-modifiers",
+  "version": "0.9.9",
+  "license": "(MIT OR Apache-2.0) AND Apache-2.0 AND MIT",
+  "private": true,
+  "type": "module",
+  "description": "3ds Max's modifiers for three.js geometry, matched to 3ds Max's own results, with an editable modifier stack",
+  "exports": {
+    ".": "./src/index.ts",
+    "./parameters": "./src/parameters.ts"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "type-check": "tsc --noEmit",
+    "release": "node release.ts"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0",
+    "typescript": "~5.9.3"
+  }
+}

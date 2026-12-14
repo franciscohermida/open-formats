@@ -1,0 +1,18 @@
+{
+  "name": "@open-formats/max",
+  "private": true,
+  "license": "(MIT OR Apache-2.0) AND Apache-2.0 AND MIT",
+  "type": "module",
+  "description": "Read 3ds Max scene files (.max) in the browser, Workers and Node, through WebAssembly",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "~5.9.3"
+  }
+}

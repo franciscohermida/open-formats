@@ -1,0 +1,21 @@
+[package]
+name = "open-formats-geometry"
+description = "Polygon meshes and 3ds Max-style modifiers (Bend, subdivision, Symmetry, Shell, UVW mapping), format-independent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Modifier::to_json and Modifier::from_json, in the shape packages/three-modifiers takes. Tests that need it say so
+# at their top (`#![cfg(feature = "json")]`); the examples live in crates/geometry-examples, which turns it on.
+json = ["dep:serde_json"]
+
+[dependencies]
+open-formats-polystrata = { workspace = true }
+open-formats-manifold = { workspace = true }
+serde_json = { workspace = true, optional = true }

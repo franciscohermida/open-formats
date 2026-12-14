@@ -1,0 +1,10 @@
+{
+  "name": "open-formats",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN NOTICE",
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "wasm": "pnpm --filter @open-formats/max build"
+  }
+}

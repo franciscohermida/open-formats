@@ -1,0 +1,11 @@
+/target
+node_modules/
+
+# wasm-bindgen output, rebuilt by each package's build
+packages/*/pkg/
+
+# Vite output
+packages/*/dist/
+
+# Release tarballs, packed by release.ts
+packages/*/release/

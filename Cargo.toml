@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["crates/psd/fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/franciscohermida/open-formats"
+
+[workspace.dependencies]
+open-formats-psd = { path = "crates/psd" }
+open-formats-max = { path = "crates/max" }
+open-formats-geometry = { path = "crates/geometry" }
+open-formats-polystrata = { path = "crates/polystrata" }
+open-formats-manifold = { path = "crates/manifold" }
+open-formats-ai = { path = "crates/ai" }
+open-formats-pdf = { path = "crates/pdf" }
+open-formats-color = { path = "crates/color" }
+hayro-syntax = "0.9"
+hayro-svg = "0.9"
+# Already built into the .ai WebAssembly through hayro-svg (hayro-interpret); the same version.
+moxcms = "0.8.1"
+cfb = "0.16"
+# PSD text in legacy code pages (craft-psd's codepage.rs).
+encoding_rs = { version = "0.8", default-features = false, features = ["alloc"] }
+# crates/psd's parallel RLE and prediction off wasm, as upstream has it.
+rayon = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+proptest = "1"
+ruzstd = "0.9"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+thiserror = "2"
+# Pinned to the installed wasm-bindgen-cli; the two must match exactly.
+wasm-bindgen = "=0.2.129"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# The WebAssembly packages build with this (packages/*/build.ts): sized for download, about a
+# quarter smaller than plain release (geometry-wasm 1.87 MB to 1.30 MB, 556 KB to 418 KB gzipped).
+# Unwinding does not exist in wasm32-unknown-unknown, so `abort` changes nothing there.
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

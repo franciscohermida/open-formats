@@ -1,0 +1,49 @@
+open-formats
+Copyright (c) 2026 the open-formats contributors.
+The project's own code is licensed under the MIT License or the Apache License, Version 2.0, at your
+option (LICENSE-MIT, LICENSE-APACHE). The third-party code below keeps its own licence: crates/manifold
+is under the Apache License, Version 2.0 only, and crates/polystrata under the MIT License only, so a
+build that includes either is under that licence as well as the project's.
+
+Third-party code
+
+crates/psd started as a copy of photocraft-psd from PhotoCraft (https://github.com/storytold/photocraft),
+and parts of it come from PhotoCraft's other crates (its io crate's readers and writers for smart objects,
+displacement maps, channels, guides and Unicode names; its compositor's blend formulas, adjustments and
+layer effects), Copyright (c) 2026 ArtCraft Team and the PhotoCraft contributors. It has since moved to
+craft-libs (https://github.com/storytold/craft-libs, crates/psd), Copyright (c) 2026 ArtCraft Team and
+the craft-libs contributors, which it is kept in step with, and its smart-object views came from
+EffectCraft's effectcraft-psd (https://github.com/storytold/effectcraft), Copyright (c) 2026 ArtCraft
+Team and the EffectCraft contributors. All of these are under the MIT License or the Apache License,
+Version 2.0. The copy has changes of its own.
+
+crates/ai reads gradients (crates/ai/src/program.rs) and text frames (crates/ai/src/text.rs) after
+VectorCraft's Illustrator import (https://github.com/storytold/vectorcraft, crates/eps/src/import/ai/paint.rs
+and crates/eps/src/import/ate.rs), Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors,
+under the MIT License or the Apache License, Version 2.0.
+
+crates/polystrata is a copy of the kernel of polystrata (https://github.com/pboyer/polystrata),
+Copyright (c) 2026 Peter Boyer, under the MIT License (crates/polystrata/LICENSE).
+
+crates/manifold is a copy of manifold-rust (https://github.com/larsbrubaker/manifold-rust), Copyright (c) 2026 Lars
+Brubaker, a Rust port of Manifold (https://github.com/elalish/manifold), Copyright the Manifold authors, both under the
+Apache License, Version 2.0 (crates/manifold/LICENSE). It was changed only to put the tests that read model files it does not
+include behind a `corpus` feature; each changed file says so at its top.
+
+crates/geometry/src/noise.rs and packages/shading/src/reference/noise.ts (with its TSL form,
+packages/shading/src/noise.ts) follow the noise of TextureCraft (https://github.com/storytold/texturecraft,
+crates/texel/src/noise.rs), Copyright (c) 2026 ArtCraft Team and the TextureCraft contributors, under the MIT License
+or the Apache License, Version 2.0: its PCG3D hash (after Jarzynski and Olano, 2020), value, gradient and cellular
+noise, with a period and a tiling fractal sum added.
+
+Interoperability data
+
+crates/geometry/src/kernel/noise_table.rs (values measured from 3ds Max's noise) and crates/max/src/param_names.rs
+(parameter names and numbers as 3ds Max stores them) are facts about how 3ds Max behaves and stores its files, recorded
+so that open-formats can read and write them the same way. They contain no Autodesk code.
+
+Trademarks
+
+Adobe, Photoshop and Illustrator are trademarks of Adobe. Autodesk and 3ds Max are trademarks of
+Autodesk. open-formats is not affiliated with or endorsed by either; the names are used only to say
+which files it reads and writes.

@@ -1,0 +1,22 @@
+[package]
+name = "open-formats-pdf"
+description = "The vector art of PDF pages: paths with their optional-content layers, colours (spot colours by name), widths and dashes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+name = "open_formats_pdf"
+path = "src/lib.rs"
+
+[dependencies]
+hayro-syntax = { workspace = true }
+open-formats-color = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

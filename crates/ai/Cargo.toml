@@ -1,0 +1,21 @@
+[package]
+name = "open-formats-ai"
+description = "Reader for Adobe Illustrator files (.ai): the PDF part and Illustrator's own editing data, from observed behaviour"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+hayro-syntax = { workspace = true }
+open-formats-color = { workspace = true }
+ruzstd = { workspace = true }
+flate2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

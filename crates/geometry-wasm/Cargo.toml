@@ -1,0 +1,20 @@
+[package]
+name = "open-formats-geometry-wasm"
+description = "WebAssembly bindings for open-formats-geometry; built into packages/three-modifiers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+open-formats-geometry = { workspace = true, features = ["json"] }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+
+[lints]
+workspace = true

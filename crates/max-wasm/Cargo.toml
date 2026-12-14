@@ -1,0 +1,21 @@
+[package]
+name = "open-formats-max-wasm"
+description = "WebAssembly bindings for open-formats-max; built into packages/max"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+open-formats-geometry = { workspace = true }
+open-formats-max = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = { workspace = true }
+
+[lints]
+workspace = true

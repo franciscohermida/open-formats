@@ -1,0 +1,24 @@
+{
+  "name": "@open-formats/pdf",
+  "version": "0.2.1",
+  "license": "MIT OR Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "Read the vector art of PDF pages (paths with their layers, spot colours, widths and dashes) in the browser and Node, through WebAssembly",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "type-check": "tsc --noEmit",
+    "release": "node release.ts"
+  },
+  "peerDependencies": {
+    "@open-formats/geo": ">=0.3.12"
+  },
+  "devDependencies": {
+    "@open-formats/geo": "workspace:*",
+    "@types/node": "^26.6.5",
+    "typescript": "~5.9.3"
+  }
+}

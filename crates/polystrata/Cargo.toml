@@ -1,0 +1,17 @@
+[package]
+name = "open-formats-polystrata"
+description = "Booleans on 2D polygons, copied from polystrata (upstream/polystrata.json)"
+version.workspace = true
+edition = "2021"
+license = "MIT"
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+doctest = false
+
+# Upstream's code, kept as close to upstream as we can so syncing stays cheap; our own lints are
+# not applied to it.
+
+[lints.clippy]
+all = { level = "allow", priority = -1 }

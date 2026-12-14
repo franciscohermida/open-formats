@@ -1,0 +1,30 @@
+# A copy of manifold-rust 0.19.8 (https://github.com/larsbrubaker/manifold-rust), Copyright Lars Brubaker, a Rust
+# port of Manifold (https://github.com/elalish/manifold), Copyright the Manifold authors, both under the Apache
+# License 2.0 (LICENSE). Changed only where its tests read model files not copied here (the `corpus` feature; each
+# changed file says so). The Boolean kernel under crates/geometry.
+[package]
+name = "open-formats-manifold"
+version = "0.19.8"
+edition = "2021"
+rust-version = "1.77"
+license = "Apache-2.0"
+description = "manifold-rust, copied and tracked: Manifold's mesh Booleans in pure Rust, with an exact-arithmetic engine for messy input"
+publish = false
+
+[lib]
+# Upstream's name, so its sources and tests read unchanged.
+name = "manifold_rust"
+path = "src/lib.rs"
+
+[dependencies]
+num-traits = "0.2"
+dashu-int = { version = "0.5.1", default-features = false, features = ["std", "num-traits"] }
+dashu-ratio = { version = "0.5.1", default-features = false, features = ["std", "num-traits"] }
+clipper2-rust = "2.0.2"
+rustc-hash = "2.1"
+rayon = { workspace = true, optional = true }
+
+[features]
+parallel = ["dep:rayon"]
+# Upstream's tests on Thingi10K models; needs its src/robust/testdata/*.stl, which are not copied.
+corpus = []

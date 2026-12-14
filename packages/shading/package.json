@@ -1,0 +1,26 @@
+{
+  "name": "@open-formats/shading",
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "private": true,
+  "type": "module",
+  "description": "Shading functions over three.js's shading language (TSL), node in and node out, each described as data: seeded tiling noise (the same in TypeScript, TSL and Rust), strand veins, pulses, bump without screen-space derivatives, baked noise volumes, triplanar sampling and detail fading.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./reference": "./src/reference/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "release": "node release.ts"
+  },
+  "peerDependencies": {
+    "three": ">=0.186.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0",
+    "typescript": "~5.9.3"
+  }
+}
